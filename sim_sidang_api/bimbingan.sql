@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS pembimbing_requests (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  dosen_id INT NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'menunggu',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS bimbingan_reviews (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  submission_id INT NOT NULL,
+  dosen_id INT NOT NULL,
+  keputusan VARCHAR(20) NOT NULL,
+  catatan TEXT,
+  nilai DECIMAL(5,2) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
